@@ -65,8 +65,9 @@ if rera_approved_avg_price > non_rera_approved_avg_price:
 else:
     print("Non-approved properties cost more than RERA approved properties.")     
     #  how does area impact price?
-# sns.scatterplot(data=df, x='area', y='price')
-# plt.show()
+sns.scatterplot(data=df, x='area', y='price')
+plt.savefig("Scatter_plot.png")
+plt.show()
     #  which bhk configuration is the most expensive on average?
 most_expensive_bhk = df.groupby('bhk_count')['rate_per_sqft'].mean().idxmax()
 print(f"The most expensive BHK configuration on average is {most_expensive_bhk} BHK.")
@@ -77,5 +78,6 @@ print(f"The most expensive property type on average is {most_expensive_property_
 most_expensive_builder = df.groupby('builder_name')['rate_per_sqft'].mean().idxmax()
 print(f"The builder that charges the most on average is {most_expensive_builder}.")
     # are larger homes more expensive on a per square foot basis?
-sns.scatterplot(data=df, x='area', y='rate_per_sqft')       
+sns.scatterplot(data=df, x='area', y='rate_per_sqft')
+plt.savefig("scatter_plot2.png")
 plt.show()
